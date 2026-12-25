@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajar: pilih subjek, terus mengajar</title>
+<style>
+@font-face{font-family:Fredoka;font-weight:600;src:url(fon/Fredoka-600.ttf)}
+@font-face{font-family:Nunito;font-weight:400;src:url(fon/Nunito-400.ttf)}
+@font-face{font-family:Nunito;font-weight:700;src:url(fon/Nunito-700.ttf)}
+:root{--papan:#12443f;--dakwat:#1c2b33;--krim:#fbf6ea;--kuning:#ffd43b;--oren:#e8590c;--biru:#1971c2;--hijau:#2b8a3e;--ungu:#7048e8;--merah:#e03131}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 18px/1.5 Nunito,system-ui,sans-serif;color:var(--dakwat);background:var(--krim)}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--oren);outline-offset:3px}
+.pentas{background:var(--papan);color:#fff;position:relative;overflow:hidden}
+.dalam{max-width:1040px;margin:0 auto;padding:0 22px}
+.pentas .dalam{padding-top:54px;padding-bottom:120px;position:relative;z-index:1}
+h1{font-size:clamp(56px,11vw,112px);color:var(--kuning);letter-spacing:-1px}
+h1 span{display:inline-block;transform:rotate(-4deg)}h1 span:nth-child(2){transform:translateY(-6px) rotate(5deg)}h1 span:nth-child(4){transform:rotate(4deg)}
+.slogan{font:600 clamp(22px,3.4vw,32px)/1.25 Fredoka,sans-serif;margin:6px 0 10px;max-width:620px}
+.pentas p{margin:0 0 26px;max-width:520px;color:#d8ece8}
+.butang{display:inline-block;background:var(--kuning);color:var(--dakwat);font-weight:700;text-decoration:none;padding:13px 26px;border-radius:40px;border:3px solid var(--dakwat);box-shadow:0 5px 0 var(--dakwat)}
+.butang:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--dakwat)}
+.hias{position:absolute;right:max(-40px,calc(50% - 540px));top:34px;width:min(420px,44vw);z-index:0}
+.gelombang{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px;display:block}
+h2{font-size:34px;margin:30px 0 6px}
+.sub{margin:0 0 20px;color:#51626b}
+.muzik{display:grid;grid-template-columns:300px 1fr;background:#fff;border:3px solid var(--dakwat);border-radius:26px;overflow:hidden;box-shadow:0 8px 0 var(--dakwat)}
+.muka{background:var(--oren);display:flex;align-items:center;justify-content:center;padding:20px;border-right:3px solid var(--dakwat)}
+.muka svg{width:100%;max-width:240px}
+.isi{padding:26px 28px}
+.isi h3{font-size:36px;color:var(--papan)}
+.isi p{margin:8px 0 18px}
+.tahun{display:flex;flex-wrap:wrap;gap:12px}
+.tahun a{width:92px;text-align:center;text-decoration:none;color:#fff;border:3px solid var(--dakwat);border-radius:18px;padding:8px 0 10px;box-shadow:0 5px 0 var(--dakwat);font-weight:700;font-size:14px}
+.tahun a b{display:block;font:600 40px/1 Fredoka,sans-serif}
+.tahun a:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--dakwat)}
+.semua{display:inline-block;margin-top:20px;font-weight:700;color:var(--papan)}
+.lagi{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lagi div{border:3px dashed #a9b8b5;border-radius:22px;padding:20px 24px;color:#51626b}
+.lagi b{font:600 24px/1.2 Fredoka,sans-serif;color:var(--dakwat);display:block;margin:10px 0 4px}
+.lagi em{font-style:normal;font-weight:700;font-size:14px;background:var(--kuning);color:var(--dakwat);border-radius:20px;padding:4px 12px}
+.cara{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px;list-style:none;padding:0}
+.cara li{background:#fff;border-radius:18px;padding:18px 20px;border-top:8px solid var(--warna)}
+.cara b{display:block;font:600 24px Fredoka,sans-serif;color:var(--warna)}
+footer{padding:34px 22px 40px;text-align:center;color:#51626b;font-size:15px}
+.not{animation:apung 4s ease-in-out infinite}.not.b{animation-delay:-1.3s}.not.c{animation-delay:-2.6s}
+@keyframes apung{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.not{animation:none}html{scroll-behavior:auto}}
+@media(max-width:780px){.muzik{grid-template-columns:1fr}.muka{border-right:0;border-bottom:3px solid var(--dakwat)}.muka svg{max-width:170px}.cara,.lagi{grid-template-columns:1fr}.hias{opacity:.28;width:340px}}
+</style>
+</head>
+<body>
+<header class="pentas">
+  <svg class="hias" viewBox="0 0 420 300" aria-hidden="true">
+    <g fill="none" stroke="#3d7a72" stroke-width="3"><path d="M0 90q105-60 210 0t210 0"/><path d="M0 112q105-60 210 0t210 0"/><path d="M0 134q105-60 210 0t210 0"/><path d="M0 156q105-60 210 0t210 0"/><path d="M0 178q105-60 210 0t210 0"/></g>
+    <g class="not" fill="#ffd43b"><ellipse cx="80" cy="140" rx="24" ry="17" transform="rotate(-22 80 140)"/><rect x="98" y="50" width="7" height="90"/><path d="M105 50c10 24 40 24 30 56 2-24-18-28-30-32z"/></g>
+    <g class="not b" fill="#ff8a65"><ellipse cx="200" cy="200" rx="22" ry="16" transform="rotate(-22 200 200)"/><ellipse cx="288" cy="182" rx="22" ry="16" transform="rotate(-22 288 182)"/><rect x="216" y="100" width="7" height="100"/><rect x="304" y="82" width="7" height="100"/><path d="M216 100l95-20v18l-95 20z"/></g>
+    <g class="not c" fill="#8ce99a"><ellipse cx="355" cy="105" rx="20" ry="15" transform="rotate(-22 355 105)"/><rect x="370" y="25" width="6" height="80"/></g>
+  </svg>
+  <div class="dalam">
+    <h1 aria-label="Ajar"><span>A</span><span>j</span><span>a</span><span>r</span>!</h1>
+    <div class="slogan">Pilih. Papar. Terus mengajar.</div>
+    <p>Bahan mengajar untuk guru sekolah rendah: buka halaman di depan kelas, mainkan audio dan cetak latihan.</p>
+    <a class="butang" href="#subjek">Pilih subjek</a>
+  </div>
+  <svg class="gelombang" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#fbf6ea" d="M0 50C200 100 400 0 600 40s400 60 600 0v50H0z"/></svg>
+</header>
+<main class="dalam" id="subjek">
+  <h2>Subjek</h2>
+  <p class="sub">Tekan nombor tahun untuk terus masuk.</p>
+  <article class="muzik">
+    <div class="muka">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <circle cx="120" cy="120" r="112" fill="#ffd43b" stroke="#1c2b33" stroke-width="5"/>
+        <g transform="rotate(28 120 120)" stroke="#1c2b33" stroke-width="5" stroke-linejoin="round">
+          <path d="M108 30h24l3 34h-30z" fill="#fff8e1"/><path d="M105 64h30l-4 118h-22z" fill="#f3d9a4"/><path d="M109 182h22l8 30h-38z" fill="#fff8e1"/>
+          <g fill="#1c2b33" stroke="none"><rect x="113" y="40" width="14" height="9"/><circle cx="120" cy="84" r="6"/><circle cx="120" cy="103" r="6"/><circle cx="120" cy="122" r="6"/><circle cx="120" cy="143" r="6"/><circle cx="120" cy="162" r="6"/></g>
+        </g>
+        <g fill="#12443f"><ellipse cx="56" cy="170" rx="17" ry="12" transform="rotate(-22 56 170)"/><rect x="68" y="112" width="6" height="58"/><path d="M74 112c4 16 24 16 19 34 0-14-10-17-19-19z"/></g>
+      </svg>
+    </div>
+    <div class="isi">
+      <h3>Pendidikan Muzik</h3>
+      <p>Buku latihan amali, skor, audio, penjarian rekoder dan nota pendekatan. Boleh cari mengikut tajuk atau Standard Pembelajaran.</p>
+      <div class="tahun">
+        <a href="muzik/index.html#2" style="background:var(--merah)">Tahun<b>2</b></a>
+        <a href="muzik/index.html#3" style="background:var(--oren)">Tahun<b>3</b></a>
+        <a href="muzik/index.html#4" style="background:var(--hijau)">Tahun<b>4</b></a>
+        <a href="muzik/index.html#5" style="background:var(--biru)">Tahun<b>5</b></a>
+        <a href="muzik/index.html#6" style="background:var(--ungu)">Tahun<b>6</b></a>
+      </div>
+      <a class="semua" href="muzik/index.html">Buka semua bahan Muzik →</a>
+    </div>
+  </article>
+  <div class="lagi">
+    <div><em>Akan datang</em><b>Pendidikan Jasmani dan Kesihatan</b>Bahan PJK menyusul.</div>
+    <div><em>Akan datang</em><b>Bahasa Melayu</b>Bahan Bahasa Melayu menyusul.</div>
+  </div>
+  <h2>Cara guna</h2>
+  <ol class="cara">
+    <li style="--warna:var(--oren)"><b>1. Pilih</b>Subjek, tahun, kemudian tajuk atau Standard Pembelajaran.</li>
+    <li style="--warna:var(--biru)"><b>2. Papar</b>Tayang pada projektor, besarkan dan mainkan audio.</li>
+    <li style="--warna:var(--hijau)"><b>3. Cetak</b>Satu halaman atau beberapa halaman sekali gus.</li>
+  </ol>
+</main>
+<footer>Disediakan oleh: Mohd Faiq bin Ab. Latif<br>Bahan sokongan PdP, bukan terbitan rasmi KPM.</footer>
+</body>
+</html>
